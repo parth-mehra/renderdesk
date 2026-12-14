@@ -41,17 +41,17 @@ A small desktop window and a progress monitor show what is running. Nothing here
    ```
    powershell -ExecutionPolicy Bypass -File install.ps1
    ```
- This copies the files into `%LOCALAPPDATA%\RenderDeskThreeJS`, `RenderDeskBlender` and `RenderDeskApp`, creates `config.json` from the example if you have none, and runs `npm install`.
+   This copies the files into `%LOCALAPPDATA%\RenderDeskThreeJS`, `RenderDeskBlender` and `RenderDeskApp`, creates `config.json` from the example if you have none, and runs `npm install`.
 4. Open `%LOCALAPPDATA%\RenderDeskThreeJS\config.json` and set your paths:
- - `drive_root`: the queue folder. Create it first. To use Google Drive, install Google Drive for desktop, sign in through Google's own app, and point this at a folder on the mounted drive. RenderDesk never asks for or stores a login.
- - `local_workspace`: where frames, logs and status live on this PC.
- - `runtime_dir`: `%LOCALAPPDATA%\RenderDeskThreeJS\runtime` (the install script fills this folder).
- - `chrome_executable`, `ffmpeg_executable`: the full paths from step 1.
+   - `drive_root`: the queue folder. Create it first. To use Google Drive, install Google Drive for desktop, sign in through Google's own app, and point this at a folder on the mounted drive. RenderDesk never asks for or stores a login.
+   - `local_workspace`: where frames, logs and status live on this PC.
+   - `runtime_dir`: `%LOCALAPPDATA%\RenderDeskThreeJS\runtime` (the install script fills this folder).
+   - `chrome_executable`, `ffmpeg_executable`: the full paths from step 1.
 5. Start the Three.js worker:
    ```
    python "%LOCALAPPDATA%\RenderDeskThreeJS\threejs_worker.py" "%LOCALAPPDATA%\RenderDeskThreeJS\config.json"
    ```
- Optional: set `HIPERF=1` first to ask Chrome for the high-performance GPU.
+   Optional: set `HIPERF=1` first to ask Chrome for the high-performance GPU.
 6. Optional tray app: `pythonw "%LOCALAPPDATA%\RenderDeskApp\renderdesk_app.py"`. It starts the worker if it is not running and opens the monitor when a job starts.
 7. Submit a job: copy a job folder into `<drive_root>\jobs_threejs\` and add the `READY` file last. Watch `<drive_root>\status\` or the monitor.
 
